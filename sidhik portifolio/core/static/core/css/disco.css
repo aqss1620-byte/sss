@@ -1,0 +1,173 @@
+:root {
+    --disco-speed: 10s;
+}
+
+body {
+    /* Layered Background: Whales (Icon) + Waves (Bottom) + Disco Gradient */
+    background-image:
+        url('../img/sperm_whale.svg'),
+        url('../img/wave.svg'),
+        linear-gradient(270deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #8b00ff);
+
+    background-repeat: repeat, repeat-x, no-repeat;
+    background-position: center, bottom, center;
+    background-size: 150px 150px, 100% 300px, 1200% 1200%;
+    /* Whales are 150px spaced, Waves at bottom, Gradient checks animation */
+
+    /* Animation for the gradient only - other layers are static or parallaxed by js if needed */
+    animation: discoBackground var(--disco-speed) ease infinite;
+
+    font-family: 'Courier New', Courier, monospace;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Dim overlay for text readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    /* Slightly darker for better contrast against busy background */
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes discoBackground {
+    0% {
+        background-position: center, bottom, 0% 50%;
+    }
+
+    50% {
+        background-position: center, bottom, 100% 50%;
+    }
+
+    100% {
+        background-position: center, bottom, 0% 50%;
+    }
+}
+
+.rainbow-text {
+    background: linear-gradient(to right, violet, indigo, blue, green, yellow, orange, red);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowShift 2s linear infinite;
+}
+
+@keyframes rainbowShift {
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+
+.whale-divider {
+    width: 100%;
+    height: 100px;
+    background-image: url('../img/sperm_whale.svg');
+    background-repeat: repeat-x;
+    background-size: contain;
+    margin: 50px 0;
+    opacity: 0.8;
+}
+
+.rainbow-avatar {
+    width: 300px;
+    height: 300px;
+    background-image: url('../img/sidhik_avatar.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.2s;
+    cursor: pointer;
+
+    /* Visibility Fixes */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    position: relative;
+    z-index: 10;
+}
+
+.rainbow-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card-fake {
+    background: rgba(0, 0, 0, 0.6);
+    /* Darker for better text contrast */
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px;
+    transition: all 0.3s ease;
+}
+
+.card-fake:hover {
+    box-shadow: 0 0 20px cyan, 0 0 40px magenta;
+    transform: translateY(-5px);
+}
+
+.premium-btn {
+    background: linear-gradient(45deg, gold, #ff00ff);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    border-radius: 50px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Specific styling for whale reactions */
+.whale-reaction {
+    position: fixed;
+    bottom: -100px;
+    right: 20px;
+    width: 100px;
+    transition: bottom 0.5s ease-out;
+}
+
+.whale-reaction.active {
+    bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --disco-speed: 20s;
+        /* Slower on mobile */
+    }
+
+    .rainbow-avatar {
+        width: 200px;
+        height: 200px;
+    }
+
+    .whale-reaction {
+        width: 60px;
+        /* Small whale */
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        /* Smaller title */
+    }
+}

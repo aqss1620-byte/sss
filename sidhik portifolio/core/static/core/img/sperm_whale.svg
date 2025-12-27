@@ -1,0 +1,6 @@
+<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20,50 Q40,10 100,20 Q180,30 190,50 Q180,70 100,80 Q40,90 20,50 Z M190,50 L200,40 M190,50 L200,60" fill="#4B0082" stroke="#00BFFF" stroke-width="2">
+    <animate attributeName="fill" values="#4B0082;#000080;#4B0082" dur="5s" repeatCount="indefinite" />
+  </path>
+  <circle cx="50" cy="60" r="2" fill="white" />
+</svg>

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-20 text-center container mx-auto">
+    <h1 class="text-6xl font-bold mb-10 rainbow-text">The Protected Whale Gallery</h1>
+    <p class="mb-10 text-2xl">You have paid for this. Behold, the Deep Content.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Sperm Whale -->
+        <div class="card-fake">
+            <img src="{% static 'core/img/sperm_whale.svg' %}" alt="Sperm Whale"
+                class="w-full h-48 mx-auto mb-4 border rounded p-4 bg-gray-900" loading="lazy" width="300" height="192">
+            <h3 class="text-xl font-bold text-pink-400">The Judge</h3>
+            <p>"I saw your commit history. We need to talk."</p>
+        </div>
+
+        <!-- Blue Whale -->
+        <div class="card-fake">
+            <img src="{% static 'core/img/blue_whale.svg' %}" alt="Blue Whale"
+                class="w-full h-48 mx-auto mb-4 border rounded p-4 bg-gray-900" loading="lazy" width="300" height="192">
+            <h3 class="text-xl font-bold text-blue-400">Big Data</h3>
+            <p>Too large to fail. Stores everything in RAM.</p>
+        </div>
+
+        <!-- Orca -->
+        <div class="card-fake">
+            <img src="{% static 'core/img/orca.svg' %}" alt="Orca"
+                class="w-full h-48 mx-auto mb-4 border rounded p-4 bg-gray-900" loading="lazy" width="300" height="192">
+            <h3 class="text-xl font-bold text-gray-200">The Enforcer</h3>
+            <p>Will segfault your code if you miss a semicolon.</p>
+        </div>
+
+        <!-- Narwhal -->
+        <div class="card-fake">
+            <img src="{% static 'core/img/narwhal.svg' %}" alt="Narwhal"
+                class="w-full h-48 mx-auto mb-4 border rounded p-4 bg-gray-900" loading="lazy" width="300" height="192">
+            <h3 class="text-xl font-bold text-purple-400">The Unicorn</h3>
+            <p>Rare, pointy, and technically just a plugin error.</p>
+        </div>
+
+        <!-- Glitch Whale -->
+        <div class="card-fake">
+            <img src="{% static 'core/img/sperm_whale.svg' %}" alt="Glitch Whale"
+                class="w-full h-48 mx-auto mb-4 border rounded p-4 bg-gray-900"
+                style="filter: invert(1) hue-rotate(180deg);" loading="lazy" width="300" height="192">
+            <h3 class="text-xl font-bold text-green-400">The 404 Whale</h3>
+            <p>Whale not found. Please try again.</p>
+        </div>
+
+        <!-- CSS Whale -->
+        <div class="card-fake">
+            <img src="{% static 'core/img/sperm_whale.svg' %}" alt="CSS Whale"
+                class="w-full h-48 mx-auto mb-4 border rounded p-4 bg-gray-900"
+                style="transform: skewX(20deg) scaleY(0.8);" loading="lazy" width="300" height="192">
+            <h3 class="text-xl font-bold text-yellow-400">The CSS Whale</h3>
+            <p>He's trying his best to fit in the div.</p>
+        </div>
+
+    </div>
+
+    <div class="mt-12">
+        <a href="{% url 'home' %}" class="underline text-yellow-300">Return to Surface</a>
+    </div>
+</section>
+{% endblock %}

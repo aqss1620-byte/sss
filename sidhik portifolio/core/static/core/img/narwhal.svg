@@ -1,0 +1,8 @@
+<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Narwhal Body -->
+  <path d="M15,30 Q35,15 65,20 Q85,25 85,35 Q75,50 50,45 Q25,45 15,30 Z" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
+  <!-- Horn -->
+  <path d="M15,30 L-10,25 L15,25 Z" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1"/>
+  <!-- Eye -->
+  <circle cx="25" cy="30" r="1.5" fill="black"/>
+</svg>

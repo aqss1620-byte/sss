@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh]">
+    <div class="card-fake w-full max-w-md text-center">
+        <h2 class="text-3xl font-bold mb-6 rainbow-text">Login to the Spectrum</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="premium-btn w-full mt-4">Vibe In</button>
+        </form>
+        <p class="mt-4">New here? <a href="{% url 'signup' %}" class="underline text-yellow-300">Join the Chaos</a></p>
+
+        <div id="security-message" class="mt-4 text-sm text-pink-400">Security Level: Vibing</div>
+
+        <script>
+            const messages = [
+                "Security Level: Vibing",
+                "Encryption: Disco-grade",
+                "Firewall: Mainly aesthetic",
+                "Whale Guard: Active"
+            ];
+            setInterval(() => {
+                document.getElementById('security-message').innerText = messages[Math.floor(Math.random() * messages.length)];
+            }, 3000);
+        </script>
+    </div>
+</div>
+{% endblock %}

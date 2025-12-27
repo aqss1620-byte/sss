@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[70vh]">
+    <div class="card-fake w-full max-w-md text-center">
+        <h2 class="text-3xl font-bold mb-6 rainbow-text">Become a Rainbow Human</h2>
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="mb-4">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+            <div class="text-red-500 text-xs mt-1">{{ field.errors|striptags }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <!-- Joke Password Meter (Visual Only as Django forms handle real validation) -->
+        <div class="mb-4 text-left">
+            <label class="text-xs">Password Strength:</label>
+            <div class="h-2 w-full bg-gray-700 rounded mt-1 overflow-hidden">
+                <div id="pwd-strength" class="h-full bg-red-500 w-0 transition-all duration-300"></div>
+            </div>
+            <p id="pwd-text" class="text-xs mt-1 text-gray-400">Weak af</p>
+        </div>
+
+        <button type="submit" class="premium-btn w-full mt-4">Initialize Chaos</button>
+        </form>
+        <p class="mt-4">Already colorful? <a href="{% url 'login' %}" class="underline text-yellow-300">Login</a></p>
+
+        <script>
+            // Simple chaotic password strength meter
+            const inputs = document.querySelectorAll('input[type="password"]');
+            inputs.forEach(input => {
+                input.addEventListener('input', function () {
+                    const len = this.value.length;
+                    const bar = document.getElementById('pwd-strength');
+                    const text = document.getElementById('pwd-text');
+
+                    if (len === 0) {
+                        bar.style.width = '0%';
+                        bar.className = 'h-full bg-red-500 w-0 transition-all duration-300';
+                        text.innerText = "Non-existent";
+                    } else if (len < 5) {
+                        bar.style.width = '20%';
+                        bar.className = 'h-full bg-red-500 transition-all duration-300';
+                        text.innerText = "Pathetic";
+                    } else if (len < 8) {
+                        bar.style.width = '50%';
+                        bar.className = 'h-full bg-yellow-500 transition-all duration-300';
+                        text.innerText = "Meh.";
+                    } else {
+                        bar.style.width = '100%';
+                        bar.className = 'h-full bg-green-500 transition-all duration-300';
+                        text.innerText = "Rainbow Secure 🌈";
+                    }
+                });
+            });
+        </script>
+    </div>
+</div>
+{% endblock %}
